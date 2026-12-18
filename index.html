@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio sign-in</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Facebook sign-in bridge for the Studio Hub. Meta only returns a Live app to an https address, so Facebook sends the
+  browser here and this page hands it straight on to the hub running on THIS computer (the same browser, so it works
+  per laptop). It holds no secrets: it only copies the ?code=...&state=... Facebook added.
+  Host it on its own PUBLIC repo with GitHub Pages (WORKFLOW.md, 'Facebook uploads').
+-->
+<script>
+  // The hub's own address; only ever localhost, so this page cannot send anyone elsewhere.
+  var HUB = "http://localhost:8770/oauth/facebook";
+  var query = location.search;
+  if (query) {
+    location.replace(HUB + query);
+  }
+</script>
+</head>
+<body style="font-family: system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem">
+  <h1>Studio sign-in</h1>
+  <p>This page passes your Facebook sign-in back to the Studio Hub on your computer.
+     If you are reading this without being sent here by Facebook, there is nothing to do: close it
+     and press <b>Sign in to Facebook</b> in the hub.</p>
+</body>
+</html>
